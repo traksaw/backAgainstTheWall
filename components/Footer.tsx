@@ -16,7 +16,7 @@ export default function Footer(): JSX.Element {
                     </div>
                     <span className="mt-2">
                         <Link 
-                            href="https://waskarmiguelpaulino.netlify.app/" 
+                            href="https://waskarpaulino.com" 
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-gray-500 text-sm hover:text-[#B95D38] transition-colors duration-300"
