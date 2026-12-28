@@ -8,7 +8,7 @@ export default function Footer(): JSX.Element {
             {/* Footer with Copyright */}
             <FadeInUp delay={1400} duration={800}>
                 <div className="mt-16 pt-8 border-t border-gray-200 text-center">
-                                        <p className="text-gray-500 text-sm">© 2024 Back Against the Wall. All rights reserved.</p>
+                                        <p className="text-gray-500 text-sm" suppressHydrationWarning>© 2024–{new Date().getFullYear()} Back Against the Wall. All rights reserved.</p>
                     <div className="mt-2 space-x-3 text-sm">
                         <Link href="/terms" className="text-gray-500 hover:text-[#B95D38] transition-colors">Terms</Link>
                         <span className="text-gray-300">•</span>

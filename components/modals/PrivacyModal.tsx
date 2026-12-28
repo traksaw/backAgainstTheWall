@@ -2,6 +2,7 @@
 
 import { Dialog, DialogContent, DialogDescription } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
+import { LEGAL_LAST_UPDATED } from "@/lib/legal"
 
 interface PrivacyModalProps {
   open: boolean
@@ -23,7 +24,7 @@ export function PrivacyModal({ open, onOpenChange }: PrivacyModalProps) {
             
             <div className="prose max-w-none text-gray-700 space-y-4 sm:space-y-6">
               <p className="text-sm sm:text-base md:text-lg mb-4 sm:mb-6">
-                <strong>Last updated:</strong> {new Date().toLocaleDateString()}
+                <strong>Last updated:</strong> {LEGAL_LAST_UPDATED}
               </p>
 
               <section className="mb-6 sm:mb-8">
