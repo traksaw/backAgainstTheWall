@@ -1,10 +1,10 @@
 "use client"
 
 import { useRouter } from 'next/navigation'
+import { LEGAL_LAST_UPDATED } from "@/lib/legal"
 
 export default function PrivacyPage() {
   const router = useRouter()
-  const date = new Date().toLocaleDateString()
 
   const handleClose = () => {
     if (typeof window !== 'undefined' && window.history.length > 1) {
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           
           <div className="prose max-w-none text-gray-700">
             <p className="text-lg mb-6">
-              <strong>Last updated:</strong> <span suppressHydrationWarning>{date}</span>
+              <strong>Last updated:</strong> {LEGAL_LAST_UPDATED}
             </p>
 
             <section className="mb-8">
