@@ -476,12 +476,14 @@ function RecommendationsGrid({ archetype, archetypesMap }: { archetype: string, 
                 key={itemIndex}
                 className="group bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-3 hover:shadow-md hover:scale-105 transition-all duration-200 cursor-pointer"
               >
-                <h4 className="font-medium text-gray-800 text-xs mb-2 leading-tight">
+                <h4 className="font-medium text-gray-800 text-xs leading-tight">
                   {item.title}
                 </h4>
-                <p className="text-[10px] text-gray-600 leading-relaxed">
-                  {item.description.length > 60 ? item.description.substring(0, 60) + '...' : item.description}
-                </p>
+                {item.description && (
+                  <p className="text-[10px] text-gray-600 leading-relaxed mt-2">
+                    {item.description}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -501,8 +503,8 @@ function getRecommendations(archetype: string, archetypesMap: Record<string, Arc
       subtitle: "Personalized strategies",
       items: archetypeData.exploration.tips.map((tip: string, index: number) => ({
         icon: (index + 1).toString(),
-        title: tip.split('.')[0] || tip.substring(0, 35),
-        description: tip
+        title: tip,
+        description: ""
       }))
     },
     {
@@ -522,8 +524,8 @@ function getRecommendations(archetype: string, archetypesMap: Record<string, Arc
       subtitle: "Action items", 
       items: archetypeData.exploration.nextSteps.map((step: string, index: number) => ({
         icon: (index + 1).toString(),
-        title: step.split('.')[0] || step.substring(0, 30),
-        description: step
+        title: step,
+        description: ""
       }))
     }
   ];

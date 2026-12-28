@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { render, screen, fireEvent, cleanup } from "@testing-library/react"
 import { ResultsModal } from "./ResultsModal"
+import { archetypeResults } from "@/lib/quiz/archetypes"
 import type { QuizResult } from "@/types/quiz"
 
 // jsdom has no ResizeObserver. Radix's Dialog primitives touch it during
@@ -107,5 +108,29 @@ describe("ResultsModal result tabs", () => {
 
     expect(personalityTab).toHaveAttribute("aria-selected", "true")
     expect(document.activeElement).toBe(personalityTab)
+  })
+})
+
+describe("ResultsModal recommendations", () => {
+  it("shows each tip and next step once and in full, and keeps resource details", async () => {
+    render(
+      <ResultsModal
+        open={true}
+        onOpenChange={vi.fn()}
+        latestResult={latestResult}
+        onResultsViewed={vi.fn()}
+      />
+    )
+    fireEvent.click(screen.getByRole("tab", { name: "RECOMMENDATIONS" }))
+    const panel = await screen.findByRole("tabpanel")
+    const text = panel.textContent ?? ""
+    const count = (s: string) => text.split(s).length - 1
+
+    const { tips, nextSteps } = archetypeResults.Realist.exploration
+    for (const item of [...tips, ...nextSteps]) {
+      expect(count(item), item).toBe(1)
+      expect(count(item.slice(0, 40)), item).toBe(1)
+    }
+    expect(panel).toHaveTextContent("'The Intelligent Investor' by Benjamin Graham")
   })
 })
