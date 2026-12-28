@@ -6,7 +6,7 @@ const signUpMock = vi.fn()
 vi.mock('@/lib/auth', () => {
   class DuplicateAccountError extends Error {
     constructor() {
-      super('Unable to complete sign up. Please try again.')
+      super("We couldn't create an account with those details. If you've signed up before, try signing in or resetting your password.")
       this.name = 'DuplicateAccountError'
     }
   }
