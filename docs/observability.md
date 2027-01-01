@@ -15,10 +15,13 @@ for `tracesSampleRate`.
 
 **Source maps are enabled.** `next.config.mjs` sets `org: 'philacon-valley'`,
 `project: 'back-against-the-wall'`, and `authToken: process.env.SENTRY_AUTH_TOKEN`.
-Without `SENTRY_AUTH_TOKEN` set, `next build` still succeeds — the upload
-step just silently skips — so this only actually uploads when the token is
-present (local `.env.local`, or a Vercel project env var for prod builds).
-Without it, captured errors show minified bundle code instead of your
+Without `SENTRY_AUTH_TOKEN` set, or with one Sentry refuses, `next build`
+still succeeds and no source maps are uploaded, so this only actually uploads
+when a working token is present (local `.env.local`, or a Vercel project env
+var for prod builds). Vercel production builds log the outcome: look for
+"Successfully uploaded source maps to Sentry" in the build log. Local, CI and
+preview builds stay quiet.
+Without the upload, captured errors show minified bundle code instead of your
 TypeScript source/line numbers.
 
 The auth token is an **organization token**, scope `org:ci` (Source Map
