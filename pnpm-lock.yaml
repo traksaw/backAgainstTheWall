@@ -171,8 +171,8 @@ importers:
         specifier: ^0.539.0
         version: 0.539.0(react@18.3.1)
       mongoose:
-        specifier: ^9.13.6
-        version: 9.13.6
+        specifier: ^9.13.7
+        version: 9.13.7
       next:
         specifier: 16.5.3
         version: 16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.9.1)(@types/node@24.5.2)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -7289,8 +7289,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@9.13.6:
-    resolution: {integrity: sha512-rvMnIP0Vrt17B+9HebV2SBI0KefT/3jlQpwIe5MDSWdVkpyKvS6eMWt+YA4bGdiYJYGVCR6ja/vDd9Udj0wE9w==}
+  mongoose@9.13.7:
+    resolution: {integrity: sha512-KnXe/X2uRQb+fYOP5dSMmtoA8TJlv+NIgvHwSvx/qdp2jIypntnYDncfN7MCNml+9Qz/Cy4osYCUXhlg0xjpsw==}
     engines: {node: '>=20.19.0'}
 
   motion@12.42.2:
@@ -16895,7 +16895,7 @@ snapshots:
       bson: 7.4.0
       mongodb-connection-string-url: 7.0.3
 
-  mongoose@9.13.6:
+  mongoose@9.13.7:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
