@@ -1,6 +1,13 @@
 import { createHash, timingSafeEqual } from 'crypto'
 import { NextRequest, NextResponse } from 'next/server'
 
+// This file must stay proxy.ts, not middleware.ts. Next runs proxy.ts on
+// Node.js, but runs middleware.ts on the Edge Runtime, where the 'crypto'
+// import above throws as soon as it is used. Under the old name, every Studio
+// login that sent a password, the right one included, ended in a 500.
+// Vitest runs in Node and can't see that, so scripts/check-studio-gate.ts
+// checks the real production build in CI.
+
 // WAS-17: /sanity-studio was reachable by anyone who found the URL, protected
 // only by Sanity's own login on a route with no app-level gate. This app has
 // no admin/role concept of its own (single-operator content editor), so a
@@ -48,7 +55,7 @@ function studioAuthCheck(req: NextRequest): NextResponse | null {
   return null
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   if (req.nextUrl.pathname.startsWith('/sanity-studio')) {
     const denied = studioAuthCheck(req)
     if (denied) return denied

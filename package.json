@@ -16,6 +16,7 @@
     "test": "vitest run",
     "check-sanity": "tsx scripts/check-sanity.ts",
     "check-next-eslint-sync": "tsx scripts/check-next-eslint-sync.ts",
+    "check-studio-gate": "tsx scripts/check-studio-gate.ts",
     "sync-indexes": "DOTENV_CONFIG_PATH=.env.local tsx scripts/sync-indexes.ts"
   },
   "dependencies": {

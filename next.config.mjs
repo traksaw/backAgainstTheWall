@@ -41,7 +41,7 @@ const nextConfig = {
         // WAS-33: baseline security headers for every route. These five are
         // static and safe to set here because they don't vary per request.
         // Content-Security-Policy is deliberately NOT set in this entry -
-        // it's generated per-request in middleware.ts instead, because it
+        // it's generated per-request in proxy.ts instead, because it
         // needs a fresh nonce on every request and a static config value
         // here can't provide one. Do not add a static script-src here to
         // "fill the gap": that already broke every route once by blocking
@@ -62,7 +62,7 @@ const nextConfig = {
         // and 'unsafe-eval' in script-src, plus its own API/realtime
         // domains in connect-src - scoped to this route only so the rest
         // of the app keeps the strict policy above. Already gated by
-        // Basic Auth in middleware.ts (WAS-17).
+        // Basic Auth in proxy.ts (WAS-17).
         source: '/sanity-studio/:path*',
         headers: [
           {
