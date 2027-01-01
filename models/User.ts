@@ -2,7 +2,9 @@ import { Schema, Document, Model } from "mongoose"
 import mongoose from "mongoose"
 
 export interface IUser extends Document {
-  _id: string // ✅ This is what Mongoose actually provides
+  // An ObjectId here, on the server. It only becomes a string once the document
+  // is serialized to JSON - browser code should use AuthUser (types/auth.ts).
+  _id: mongoose.Types.ObjectId
   email: string
   passwordHash: string
   first_name?: string

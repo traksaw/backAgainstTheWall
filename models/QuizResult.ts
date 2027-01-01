@@ -2,8 +2,10 @@ import { Schema, Document, Model } from "mongoose"
 import mongoose from "mongoose"
 
 export interface IQuizResult extends Document {
-  userId: typeof Schema.Types.ObjectId
-  _id: string
+  // Types.ObjectId is the value a document holds. Schema.Types.ObjectId (used in
+  // the schema below) is the column definition, not the type of an id.
+  _id: mongoose.Types.ObjectId
+  userId: mongoose.Types.ObjectId
   archetype: "Avoider" | "Gambler" | "Realist" | "Architect"
   score: number
   answers: {

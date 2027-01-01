@@ -233,7 +233,7 @@ export class AuthService {
     for (const field of ALLOWED_PROFILE_UPDATE_FIELDS) {
       if (field in updates) picked[field] = updates[field]
     }
-    return await User.findByIdAndUpdate(userId, picked, { new: true })
+    return await User.findByIdAndUpdate(userId, picked, { returnDocument: "after" })
   }
 
   static async checkDatabaseSetup() {
