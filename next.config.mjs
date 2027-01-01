@@ -79,11 +79,13 @@ const nextConfig = {
 export default withSentryConfig(nextConfig, {
   // WAS-16: errors-only otherwise (no tracing/replay), but source maps are
   // enabled so stack traces in Sentry show real TypeScript, not minified
-  // bundle code. Upload only runs when SENTRY_AUTH_TOKEN is set (e.g. in CI/
-  // Vercel prod builds) - local dev builds skip it silently without one.
+  // bundle code. Upload only runs when SENTRY_AUTH_TOKEN is set (Vercel prod
+  // builds). A failed upload never fails the build, it only logs, so prod
+  // builds must not be silent: a missing or refused token looks like a clean
+  // build otherwise. Local, CI and preview builds have no token and stay quiet.
   org: 'philacon-valley',
   project: 'back-against-the-wall',
   authToken: process.env.SENTRY_AUTH_TOKEN,
-  silent: true,
+  silent: process.env.VERCEL_ENV !== 'production',
   telemetry: false,
 })
