@@ -44,3 +44,8 @@ jobs:
           # This is a dummy value only — the build never opens a real
           # connection, it just needs the module import to not throw.
           MONGODB_URI: mongodb://localhost:27017/ci-dummy
+
+      - name: Check the Sanity Studio gate on the production build
+        run: pnpm check-studio-gate
+        env:
+          MONGODB_URI: mongodb://localhost:27017/ci-dummy

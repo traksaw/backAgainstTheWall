@@ -42,16 +42,16 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  // WAS-33: reading the nonce here (set by middleware.ts) is what actually
+  // WAS-33: reading the nonce here (set by proxy.ts) is what actually
   // opts this render into using it for Next's own inline bootstrap scripts -
   // per Next's documented CSP pattern, this isn't just an example of how app
   // code could use the nonce, it's required for the framework's own scripts
   // to get nonced. Skipping this reproduces the pre-fix blank-page bug even
-  // with the middleware changes in place.
+  // with the proxy changes in place.
   //
   // Calling headers() also has a required side effect: it forces this layout
   // (and everything under it) into dynamic, per-request rendering. That's not
-  // incidental - middleware.ts mints a brand-new nonce on every request, so
+  // incidental - proxy.ts mints a brand-new nonce on every request, so
   // this render must happen fresh each time too, or the HTML and the CSP
   // header fall out of sync. If a later page under this layout adds
   // `export const dynamic = 'force-static'` or a `revalidate` value without

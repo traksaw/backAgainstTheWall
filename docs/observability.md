@@ -2,7 +2,7 @@
 
 WAS-16: this app has no error tracking by default — a production bug is only
 found when a user reports it. Sentry (`@sentry/nextjs`) closes that gap for
-both client-side (React) and server-side (API routes, middleware, Server
+both client-side (React) and server-side (API routes, `proxy.ts`, Server
 Components) errors.
 
 ## Scope
@@ -32,9 +32,9 @@ it.
 | File | Purpose |
 |---|---|
 | `instrumentation-client.ts` | Client-side `Sentry.init()` — catches browser/React errors |
-| `sentry.server.config.ts` | Server-side `Sentry.init()` (Node runtime) |
-| `sentry.edge.config.ts` | Edge runtime `Sentry.init()` (middleware) |
-| `instrumentation.ts` | Next.js 15 registration hook — loads the right config per runtime, exports `onRequestError` so route handler / middleware / Server Component errors are captured |
+| `sentry.server.config.ts` | Server-side `Sentry.init()` (Node runtime, including `proxy.ts`) |
+| `sentry.edge.config.ts` | Edge runtime `Sentry.init()` (nothing uses it today; `proxy.ts` runs on Node) |
+| `instrumentation.ts` | Next.js 15 registration hook — loads the right config per runtime, exports `onRequestError` so route handler / proxy / Server Component errors are captured |
 | `app/global-error.tsx` | Catches React render errors app-wide |
 | `next.config.mjs` | Wrapped in `withSentryConfig(...)`, which auto-instruments API routes and middleware so an unhandled `throw` reaches Sentry without touching every route file, and uploads source maps at build time when `SENTRY_AUTH_TOKEN` is set |
 
