@@ -88,6 +88,12 @@ export function proxy(req: NextRequest) {
 
   const requestHeaders = new Headers(req.headers)
   requestHeaders.set('x-nonce', nonce)
+  // Next copies the nonce onto its own <script> tags only when it finds this
+  // policy on the *request*. `next start` copies the response policy below onto
+  // the request for us, but Vercel doesn't: without this line every script
+  // there ships without a nonce, the browser blocks them all, and the homepage
+  // stays blank - while everything still looks fine locally.
+  requestHeaders.set('Content-Security-Policy', csp)
 
   const response = NextResponse.next({ request: { headers: requestHeaders } })
   response.headers.set('Content-Security-Policy', csp)

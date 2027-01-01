@@ -124,3 +124,33 @@ describe('proxy CSP script-src (WAS-33/WAS-24: dev-mode eval carve-out)', () => 
     }
   })
 })
+
+describe('proxy CSP nonce reaches the render (blank homepage on Vercel)', () => {
+  // NextResponse.next({ request: { headers } }) carries request overrides as
+  // x-middleware-request-* headers. Checking those, rather than the HTML from
+  // `next start`, is deliberate: `next start` copies the response policy onto
+  // the request by itself, so the page works there even when this is missing.
+  it('sends Next the same policy, with the same nonce, as the browser gets', () => {
+    const res = proxy(new NextRequest('http://localhost/'))
+
+    const browserPolicy = res.headers.get('Content-Security-Policy')
+    const renderPolicy = res.headers.get('x-middleware-request-content-security-policy')
+    const nonce = res.headers.get('x-middleware-request-x-nonce')
+
+    expect(nonce).toBeTruthy()
+    expect(browserPolicy).toContain(`'nonce-${nonce}'`)
+    expect(renderPolicy).toBe(browserPolicy)
+  })
+
+  it('replaces a policy sent by the visitor instead of trusting it', () => {
+    const res = proxy(
+      new NextRequest('http://localhost/', {
+        headers: { 'Content-Security-Policy': "script-src 'nonce-chosen-by-visitor'" },
+      }),
+    )
+
+    expect(res.headers.get('x-middleware-request-content-security-policy')).toBe(
+      res.headers.get('Content-Security-Policy'),
+    )
+  })
+})
