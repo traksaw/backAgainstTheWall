@@ -2,20 +2,20 @@
 
 import type React from "react"
 import { useState, useEffect, createContext, useContext } from "react"
-import type { IUser } from "@/models/User"
+import type { AuthUser } from "@/types/auth"
 import type { SignUpData } from "@/lib/auth"
 import type { SignInFormValues } from "@/lib/validation"
 import { logger } from "@/lib/logger"
 
 interface AuthContextType {
-  user: IUser | null
-  profile: IUser | null
+  user: AuthUser | null
+  profile: AuthUser | null
   session: null
   loading: boolean
   signUp: (data: SignUpData) => Promise<void>
   signIn: (data: SignInFormValues) => Promise<void>
   signOut: () => Promise<void>
-  updateProfile: (updates: Partial<IUser>) => Promise<void>
+  updateProfile: (updates: Partial<AuthUser>) => Promise<void>
   refreshProfile: () => Promise<void>
   requestPasswordReset: (email: string) => Promise<void>
   resetPassword: (token: string, password: string) => Promise<void>
@@ -26,8 +26,8 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<IUser | null>(null)
-  const [profile, setProfile] = useState<IUser | null>(null)
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [profile, setProfile] = useState<AuthUser | null>(null)
   const [session, setSession] = useState<null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -65,7 +65,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     initializeAuth();
   }, []);
 
-  const loadUserProfile = async (user: IUser) => {
+  const loadUserProfile = async (user: AuthUser) => {
     setLoading(true)
     try {
       const res = await fetch(`/api/users/${user._id}`)
@@ -168,7 +168,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await loadUserProfile(user)
   }
 
-  const updateProfile = async (updates: Partial<IUser>) => {
+  const updateProfile = async (updates: Partial<AuthUser>) => {
     if (!user) return
     setLoading(true)
     try {

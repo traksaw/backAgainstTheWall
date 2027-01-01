@@ -57,7 +57,7 @@ export async function PUT(req: NextRequest, context: { params: Promise<{ id: str
     const updated = await QuizResultModel.findOneAndUpdate(
       { _id: id, userId: new mongoose.Types.ObjectId(userId) },
       { ...pickAllowedFields(updates), updatedAt: new Date() },
-      { new: true }
+      { returnDocument: "after" }
     ).lean()
 
     if (!updated) {
